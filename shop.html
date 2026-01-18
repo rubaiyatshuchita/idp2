@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop - BAIUST E-CAFE</title>
+  <link rel="icon" href="Image/favicon.png" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="sass/main.css" />
+  <style>
+    .card {
+      max-width: 320px;
+      min-width: 220px;
+      margin-left: auto;
+      margin-right: auto;
+      border: none;
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .card .position-relative {
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      border-radius: 0.375rem 0.375rem 0 0;
+      min-height: 180px;
+      max-height: 320px;
+    }
+    .card-img-top {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      max-height: 320px;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.3s ease-in-out;
+      aspect-ratio: 1/1;
+    }
+    @media (max-width: 767px) {
+      .card {
+        max-width: 100%;
+        min-width: 160px;
+      }
+      .card .position-relative,
+      .card-img-top {
+        min-height: 120px;
+        max-height: 180px;
+      }
+    }
+    @media (min-width: 1200px) {
+      .popular-items .col-lg-3 {
+        flex: 0 0 20%;
+        max-width: 20%;
+      }
+    }
+    /* --- Navbar Logo Name and Main Nav Links Color --- */
+    :root {
+      --dark-green: #006400;
+      --light-green: #198754;
+    }
+    .navbar-logo-name {
+      color: var(--dark-green) !important;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .navbar-logo-name:hover {
+      color: var(--light-green) !important;
+      cursor: pointer;
+    }
+    .navbar-nav .nav-link {
+      color: var(--dark-green) !important;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus {
+      color: var(--light-green) !important;
+      text-decoration: underline;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .navbar-logo-name {
+      margin-left: 0.5rem;
+    }
+    .navbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .navbar-nav .nav-item {
+      display: flex;
+      align-items: center;
+    }
+    .input-group {
+      margin-left: 1.5rem;
+    }
+    .navbar .bi {
+      font-size: 1.2rem;
+      margin-left: 0.7rem;
+      vertical-align: middle;
+    }
+    @media (max-width: 991px) {
+      .navbar .container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .navbar-nav {
+        gap: 0.5rem;
+        justify-content: flex-start;
+      }
+      .input-group {
+        margin-left: 0;
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- header section -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-light sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="Image/logo.png" alt="BAIUST E-CAFE Logo" style="height: 40px; width: 40px;">
+          <span class="navbar-logo-name roboto-font">BAIUST E-CAFE</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <form class="d-flex">
+                <div class="input-group">
+                  <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+                  <button class="btn btn-outline-success" type="submit" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Search">
+                    <i class="bi bi-search"></i>
+                  </button>
+                </div>
+              </form>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wishlist.html" aria-label="Wishlist" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Wishlist">
+                <i class="bi bi-heart position-relative">
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    0
+                  </span>
+                </i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="cart.html" aria-label="Cart" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Cart">
+                <i class="bi bi-cart4 position-relative">
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    0
+                  </span>
+                </i>
+              </a>
+            </li>
+            <li class="nav-item dropdown action-menu">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Account">
+                <i class="bi bi-person position-relative"></i>
+              </a>
+              <ul class="dropdown-menu border-0 shadow-lg" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-in-right me-2"></i>Login</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="orders.html"><i class="bi bi-bag me-2"></i>My Orders</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Shop Header -->
+  <section class="category-header py-5 bg-light">
+    <div class="container">
+      <h1 class="text-center mb-4">All Products</h1>
+      <p class="text-center text-muted">Browse through our complete menu</p>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section class="products py-5">
+    <div class="container">
+      <!-- Category Tabs -->
+      <ul class="nav nav-pills justify-content-center mb-4 shop-tabs-sticky" id="shopCategoryTabs">
+        <li class="nav-item"><button class="nav-link active" data-category="all"><i class="bi bi-grid"></i> All <span class="badge bg-secondary ms-1" id="count-all"></span></button></li>
+        <li class="nav-item"><button class="nav-link" data-category="breakfast"><i class="bi bi-egg-fried"></i> Breakfast <span class="badge bg-secondary ms-1" id="count-breakfast"></span></button></li>
+        <li class="nav-item"><button class="nav-link" data-category="lunch"><i class="bi bi-cup-straw"></i> Lunch <span class="badge bg-secondary ms-1" id="count-lunch"></span></button></li>
+        <li class="nav-item"><button class="nav-link" data-category="snacks"><i class="bi bi-basket"></i> Snacks <span class="badge bg-secondary ms-1" id="count-snacks"></span></button></li>
+        <li class="nav-item"><button class="nav-link" data-category="desserts"><i class="bi bi-cake2"></i> Desserts <span class="badge bg-secondary ms-1" id="count-desserts"></span></button></li>
+        <li class="nav-item"><button class="nav-link" data-category="beverages"><i class="bi bi-cup-straw"></i> Beverages <span class="badge bg-secondary ms-1" id="count-beverages"></span></button></li>
+      </ul>
+      <!-- Products Grid -->
+      <div class="row g-4" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Quick View Modal -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Quick View</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <img id="modalProductImage" src="" alt="Product Image" class="img-fluid">
+            </div>
+            <div class="col-md-6">
+              <h4 id="modalProductName"></h4>
+              <div class="price mb-3">
+                <span id="modalCurrentPrice" class="current-price"></span>
+                <span id="modalOldPrice" class="old-price"></span>
+              </div>
+              <p id="modalProductDescription" class="text-muted"></p>
+              <div class="quantity-selector mb-3">
+                <label class="form-label">Quantity:</label>
+                <div class="input-group" style="width: 150px;">
+                  <button class="btn btn-outline-secondary" type="button" onclick="decreaseQuantity()">-</button>
+                  <input type="number" class="form-control text-center" id="modalQuantity" value="1" min="1">
+                  <button class="btn btn-outline-secondary" type="button" onclick="increaseQuantity()">+</button>
+                </div>
+              </div>
+              <button class="btn btn-primary w-100" onclick="addToCartFromModal()">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="js/bootstrap.bundle.js"></script>
+  <script>
+    // Initialize cart and wishlist from localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+    let currentProduct = null;
+    const quickViewModal = new bootstrap.Modal(document.getElementById('quickViewModal'));
+
+    // All products data
+    const allProducts = [
+      // Breakfast Items
+      { name: 'Paratha & Fried Egg', price: 60, image: 'Image/product/p01.png', category: 'breakfast', description: 'Two soft parathas served with a perfectly fried egg.' },
+      { name: 'Khichuri with Egg Fry', price: 70, image: 'Image/product/p011.png', category: 'breakfast', description: 'Spiced rice-lentil mix served with a golden egg fry.' },
+      { name: 'Bread with Butter & Jam', price: 40, image: 'Image/product/p02.png', category: 'breakfast', description: 'Toasted bread slices with smooth butter and fruit jam.' },
+      { name: 'Semai (Sweet Vermicelli)', price: 50, image: 'Image/product/p1.jpg', category: 'breakfast', description: 'Traditional milk-based sweet made with roasted vermicelli.' },
+      { name: 'Oatmeal with Fruits', price: 55, image: 'Image/product/p2.jpg', category: 'breakfast', description: 'Healthy oats topped with seasonal fresh fruits.' },
+      { name: 'Flattened Rice with Yogurt & Sugar', price: 45, image: 'Image/product/p3.jpg', category: 'breakfast', description: 'Light and local dish served with yogurt and sweetened puffed rice.' },
+
+      // Lunch Items
+      { name: 'Rice, Lentils, Vegetables & Chicken', price: 120, image: 'Image/product/french10.jpg', category: 'lunch', description: 'Complete Bengali lunch with rice, dal, veg curry and chicken.' },
+      { name: 'Chicken Biryani', price: 150, image: 'Image/product/p022.png', category: 'lunch', description: 'Aromatic basmati rice cooked with spicy marinated chicken.' },
+      { name: 'Fried Rice with Chili Chicken', price: 130, image: 'Image/product/p011.png', category: 'lunch', description: 'Stir-fried rice with flavorful chili chicken.' },
+      { name: 'Polao with Chicken Roast', price: 140, image: 'Image/product/p01.png', category: 'lunch', description: 'Lightly spiced rice served with tender roasted chicken.' },
+      { name: 'Mixed Noodles', price: 110, image: 'Image/product/p2.jpg', category: 'lunch', description: 'Egg or chicken noodles with sautéed vegetables.' },
+      { name: 'Bengali Thali', price: 160, image: 'Image/product/p3.jpg', category: 'lunch', description: 'Full traditional meal including rice, curry, pickle and dessert.' },
+
+      // Snacks Items
+      { name: 'Samosa', price: 20, image: 'Image/product/french10.jpg', category: 'snacks', description: 'Crispy triangular pastry filled with spicy potato mix.' },
+      { name: 'Chicken Roll', price: 50, image: 'Image/product/p01.png', category: 'snacks', description: 'Flatbread wrap filled with spicy chicken stuffing.' },
+      { name: 'French Fries', price: 40, image: 'Image/product/french10.jpg', category: 'snacks', description: 'Golden crispy potato fries with light salt.' },
+      { name: 'Chicken Burger', price: 80, image: 'Image/product/p022.png', category: 'snacks', description: 'Juicy chicken patty served in a soft bun with sauce.' },
+      { name: 'Chicken Nuggets', price: 60, image: 'Image/product/p02.png', category: 'snacks', description: 'Bite-sized crispy fried chicken pieces.' },
+      { name: 'Vegetable Sandwich', price: 35, image: 'Image/product/p2.jpg', category: 'snacks', description: 'Sandwich filled with fresh vegetables and light mayo.' },
+
+      // Dessert Items
+      { name: 'Firni', price: 35, image: 'Image/product/p1.jpg', category: 'desserts', description: 'Creamy rice pudding flavored with cardamom and nuts.' },
+      { name: 'Rasmalai', price: 45, image: 'Image/product/p011.png', category: 'desserts', description: 'Soft cheese balls soaked in sweet milk syrup.' },
+      { name: 'Chocolate Brownie', price: 50, image: 'Image/product/p3.jpg', category: 'desserts', description: 'Rich, fudgy chocolate cake square.' },
+      { name: 'Cupcake', price: 30, image: 'Image/product/p2.jpg', category: 'desserts', description: 'Soft sponge cake topped with flavored frosting.' },
+      { name: 'Fruit Custard', price: 40, image: 'Image/product/p2.jpg', category: 'desserts', description: 'Mixed fruits served in smooth, sweet custard.' },
+      { name: 'Ice Cream (Vanilla/Chocolate)', price: 35, image: 'Image/product/p1.jpg', category: 'desserts', description: 'Chilled dessert in your favorite flavor.' },
+
+      // Beverage Items
+      { name: 'Milk Tea', price: 20, image: 'Image/product/p01.png', category: 'beverages', description: 'Classic tea brewed with milk and sugar.' },
+      { name: 'Green Tea', price: 25, image: 'Image/product/p011.png', category: 'beverages', description: 'Refreshing and healthy herbal tea.' },
+      { name: 'Cold Coffee', price: 40, image: 'Image/product/p3.jpg', category: 'beverages', description: 'Chilled coffee blended with milk and ice.' },
+      { name: 'Fresh Juice (Mango/Orange)', price: 50, image: 'Image/product/p2.jpg', category: 'beverages', description: 'Freshly squeezed seasonal fruit juice.' },
+      { name: 'Milkshake (Strawberry/Chocolate)', price: 55, image: 'Image/product/p022.png', category: 'beverages', description: 'Thick, creamy milkshake in various flavors.' },
+      { name: 'Lemonade', price: 30, image: 'Image/product/p02.png', category: 'beverages', description: 'Refreshing lemon drink served cold.' }
+    ];
+
+    // Update cart badge
+    function updateCartBadge() {
+      const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.querySelector('.bi-cart4 + .badge').textContent = cartCount;
+    }
+
+    // Add to cart functionality
+    function addToCart(product) {
+      const existingItem = cart.find(item => item.name === product.name);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          quantity: 1
+        });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartBadge();
+      alert(`${product.name} added to cart!`);
+    }
+
+    // Toggle wishlist functionality
+    function toggleWishlist(button, product) {
+      const heartIcon = button.querySelector('i');
+      const isInWishlist = wishlist.some(item => item.name === product.name);
+      
+      if (isInWishlist) {
+        wishlist = wishlist.filter(item => item.name !== product.name);
+        heartIcon.classList.remove('text-danger');
+        heartIcon.classList.remove('bi-heart-fill');
+        heartIcon.classList.add('bi-heart');
+        button.setAttribute('title', 'Add to Wishlist');
+      } else {
+        wishlist.push(product);
+        heartIcon.classList.add('text-danger');
+        heartIcon.classList.remove('bi-heart');
+        heartIcon.classList.add('bi-heart-fill');
+        button.setAttribute('title', 'Remove from Wishlist');
+        
+        // Add pulse animation
+        heartIcon.classList.add('heart-pulse');
+        setTimeout(() => {
+          heartIcon.classList.remove('heart-pulse');
+        }, 1000);
+      }
+      
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    }
+
+    // Quick view functionality
+    function quickView(product) {
+      currentProduct = product;
+      document.getElementById('modalProductImage').src = product.image;
+      document.getElementById('modalProductName').textContent = product.name;
+      document.getElementById('modalCurrentPrice').textContent = `৳${product.price}`;
+      document.getElementById('modalProductDescription').textContent = product.description;
+      document.getElementById('modalQuantity').value = 1;
+      quickViewModal.show();
+    }
+
+    // Quantity selector functionality
+    function increaseQuantity() {
+      const input = document.getElementById('modalQuantity');
+      input.value = parseInt(input.value) + 1;
+    }
+
+    function decreaseQuantity() {
+      const input = document.getElementById('modalQuantity');
+      if (parseInt(input.value) > 1) {
+        input.value = parseInt(input.value) - 1;
+      }
+    }
+
+    // Add to cart from modal
+    function addToCartFromModal() {
+      if (currentProduct) {
+        const quantity = parseInt(document.getElementById('modalQuantity').value);
+        const existingItem = cart.find(item => item.name === currentProduct.name);
+        
+        if (existingItem) {
+          existingItem.quantity += quantity;
+        } else {
+          cart.push({
+            name: currentProduct.name,
+            price: currentProduct.price,
+            image: currentProduct.image,
+            quantity: quantity
+          });
+        }
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartBadge();
+        quickViewModal.hide();
+        alert(`${quantity} ${currentProduct.name}(s) added to cart!`);
+      }
+    }
+
+    let activeCategory = 'all';
+
+    function displayProductsByCategory(category, products) {
+      const container = document.getElementById('productsGrid');
+      container.classList.remove('fade-in');
+      setTimeout(() => {
+        if (category === 'all') {
+          // Bengali-styled cards for all categories, grouped by category
+          const categories = [
+            { key: 'breakfast', label: '🥣 নাশতা' },
+            { key: 'lunch', label: '🍛 দুপুরের খাবার' },
+            { key: 'snacks', label: '🍟 স্ন্যাকস' },
+            { key: 'desserts', label: '🍰 মিষ্টান্ন' },
+            { key: 'beverages', label: '🥤 পানীয়' }
+          ];
+          container.innerHTML = categories.map(cat => {
+            const catProducts = products.filter(p => p.category === cat.key);
+            if (!catProducts.length) return '';
+            return `
+              <h3 class="mt-5 mb-3 d-flex align-items-center gap-2">${cat.label}</h3>
+              <div class="row justify-content-center mb-4">
+                ${catProducts.map(product => `
+                  <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+                    <div class="card" style="width: 280px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 10px; text-align: center; position: relative; margin: auto;">
+                      <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 10px;">
+                      <h3 style="font-size: 18px; margin: 10px 0 5px;">${getBengaliName(product.name, product.category)}</h3>
+                      <p style="font-size: 14px; color: #555; margin: 0 0 8px;">${getBengaliDescription(product.name, product.category)}</p>
+                      <div class="price" style="font-weight: bold; color: #e67e22; margin-bottom: 10px;">৳${product.price}</div>
+                      <div class="quantity" style="display: flex; align-items: center; gap: 8px; justify-content: center;">
+                        <button class="qty-btn" style="background-color: #ddd; border: none; padding: 5px 10px; font-size: 16px; border-radius: 4px; cursor: pointer;">−</button>
+                        <span>1</span>
+                        <button class="qty-btn" style="background-color: #ddd; border: none; padding: 5px 10px; font-size: 16px; border-radius: 4px; cursor: pointer;">+</button>
+                          </div>
+                      <div class="actions" style="display: flex; justify-content: space-around; align-items: center; margin-top: 10px;">
+                        <button class="icon-btn" style="font-size: 20px; background: none; border: none; cursor: pointer;" onclick='toggleWishlist(this, ${JSON.stringify(product)})'>❤️</button>
+                        <button class="icon-btn" style="font-size: 20px; background: none; border: none; cursor: pointer;" onclick='addToCart(${JSON.stringify(product)})'>🛒</button>
+                      </div>
+                    </div>
+              </div>
+                `).join('')}
+              </div>
+            `;
+          }).join('');
+        } else {
+          // Bengali-styled cards for single category
+          const catProducts = products.filter(p => p.category === category);
+          container.innerHTML = catProducts.map(product => {
+        const isInWishlist = wishlist.some(item => item.name === product.name);
+            const hasDiscount = product.oldPrice && product.oldPrice > product.price;
+        return `
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="product-card">
+                  ${hasDiscount ? `<div class="product-badge">-${Math.round(100 - (product.price / product.oldPrice) * 100)}%</div>` : ''}
+            <div class="product-image position-relative">
+                    <img src="${product.image}" alt="${product.name}" class="img-fluid modern-product-img">
+              <div class="product-actions position-absolute top-0 end-0 p-2">
+                <button class="btn btn-light btn-sm rounded-circle mb-2" 
+                        onclick="toggleWishlist(this, ${JSON.stringify(product)})"
+                        title="${isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left">
+                  <i class="bi ${isInWishlist ? 'bi-heart-fill text-danger' : 'bi-heart'} small-icon"></i>
+                </button>
+                <button class="btn btn-light btn-sm rounded-circle" 
+                        onclick="addToCart(${JSON.stringify(product)})"
+                        title="Add to Cart"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left">
+                  <i class="bi bi-cart-plus small-icon"></i>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h5>${product.name}</h5>
+                    <div class="product-price">
+                      <span class="current-price">৳${product.price}</span>
+                      ${hasDiscount ? `<span class="old-price">৳${product.oldPrice}</span>` : ''}
+                    </div>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="input-group input-group-sm" style="width: 80px;">
+                  <button class="btn btn-outline-secondary btn-sm" type="button" onclick="decreaseOrderQuantity(this)">
+                    <i class="bi bi-dash"></i>
+                  </button>
+                  <input type="number" class="form-control form-control-sm text-center order-quantity" value="1" min="1" max="10">
+                  <button class="btn btn-outline-secondary btn-sm" type="button" onclick="increaseOrderQuantity(this)">
+                    <i class="bi bi-plus"></i>
+                  </button>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="orderNow(this, ${JSON.stringify(product)})">
+                  <i class="bi bi-bag-check me-1"></i>Order
+                </button>
+                <button class="btn btn-outline-danger btn-sm" 
+                        onclick="toggleWishlist(this, ${JSON.stringify(product)})"
+                        title="${isInWishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top">
+                  <i class="bi ${isInWishlist ? 'bi-heart-fill text-danger' : 'bi-heart'} small-icon"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+            `;
+          }).join('');
+      // Initialize tooltips
+      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+      });
+        }
+        container.classList.add('fade-in');
+      }, 10);
+    }
+
+    document.getElementById('shopCategoryTabs').addEventListener('click', function(e) {
+      if (e.target.closest('button[data-category]')) {
+        const btn = e.target.closest('button[data-category]');
+        const category = btn.getAttribute('data-category');
+        if (category === 'beverages') {
+          window.location.href = 'beverages.html';
+          return;
+        }
+        if (category === 'lunch') {
+          window.location.href = 'lunch.html';
+          return;
+        }
+        if (category === 'breakfast') {
+          window.location.href = 'breakfast.html';
+          return;
+        }
+        if (category === 'desserts') {
+          window.location.href = 'desserts.html';
+          return;
+        }
+        if (category === 'snacks') {
+          window.location.href = 'snacks.html';
+          return;
+        }
+        document.querySelectorAll('#shopCategoryTabs .nav-link').forEach(tab => tab.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = category;
+        filterAndSortProducts();
+      }
+    });
+
+    function filterAndSortProducts() {
+      const priceRange = document.getElementById('priceFilter').value;
+      const sortBy = document.getElementById('sortFilter').value;
+      let filteredProducts = [...allProducts];
+      // Apply price filter
+      if (priceRange) {
+        const [min, max] = priceRange.split('-').map(Number);
+        filteredProducts = filteredProducts.filter(product => {
+          if (max) {
+            return product.price >= min && product.price <= max;
+          } else {
+            return product.price >= min;
+          }
+        });
+      }
+      // Apply sorting
+      switch (sortBy) {
+        case 'price-low':
+          filteredProducts.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-high':
+          filteredProducts.sort((a, b) => b.price - a.price);
+          break;
+        case 'name-asc':
+          filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+        case 'name-desc':
+          filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+          break;
+      }
+      updateCategoryCounts(filteredProducts);
+      displayProductsByCategory(activeCategory, filteredProducts);
+    }
+
+    // Order quantity functions
+    function increaseOrderQuantity(button) {
+      const input = button.parentElement.querySelector('.order-quantity');
+      const currentValue = parseInt(input.value);
+      if (currentValue < parseInt(input.max)) {
+        input.value = currentValue + 1;
+      }
+    }
+
+    function decreaseOrderQuantity(button) {
+      const input = button.parentElement.querySelector('.order-quantity');
+      const currentValue = parseInt(input.value);
+      if (currentValue > parseInt(input.min)) {
+        input.value = currentValue - 1;
+      }
+    }
+
+    // Order Now functionality
+    function orderNow(button, product) {
+      const quantity = parseInt(button.parentElement.querySelector('.order-quantity').value);
+      
+      // Add to cart
+      const existingItem = cart.find(item => item.name === product.name);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          quantity: quantity
+        });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartBadge();
+      
+      // Show success message and redirect
+      const toast = document.createElement('div');
+      toast.className = 'position-fixed bottom-0 end-0 p-3';
+      toast.style.zIndex = '11';
+      toast.innerHTML = `
+        <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="toast-header">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>
+            <strong class="me-auto">Success</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+          <div class="toast-body">
+            ${quantity} ${product.name}(s) added to cart. Redirecting to cart...
+          </div>
+        </div>
+      `;
+      document.body.appendChild(toast);
+      
+      // Redirect after a short delay
+      setTimeout(() => {
+        window.location.href = 'cart.html';
+      }, 1500);
+    }
+
+    // Initialize
+    updateCartBadge();
+    filterAndSortProducts();
+
+    // On page load, check for hash and set active category
+    document.addEventListener('DOMContentLoaded', function() {
+      const hash = window.location.hash.replace('#', '');
+      const validCategories = ['all', 'breakfast', 'lunch', 'snacks', 'desserts', 'beverages'];
+      if (validCategories.includes(hash)) {
+        document.querySelectorAll('#shopCategoryTabs .nav-link').forEach(tab => {
+          tab.classList.remove('active');
+          if (tab.getAttribute('data-category') === hash) {
+            tab.classList.add('active');
+          }
+        });
+        activeCategory = hash;
+      } else {
+        activeCategory = 'all';
+      }
+      filterAndSortProducts();
+    });
+
+    // Add CSS for heart pulse animation and icon size
+    const style = document.createElement('style');
+    style.textContent = `
+      .heart-pulse {
+        animation: heartPulse 1s ease-in-out;
+      }
+      
+      @keyframes heartPulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      
+      .bi-heart, .bi-heart-fill {
+        transition: all 0.3s ease;
+      }
+      
+      .btn-outline-danger:hover .bi-heart {
+        color: #dc3545 !important;
+      }
+
+      .small-icon {
+        font-size: 0.875rem;
+      }
+
+      .btn-sm .small-icon {
+        font-size: 0.75rem;
+      }
+
+      .toast {
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+      }
+
+      .toast-header {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .toast-body {
+        padding: 0.75rem;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Update category counts
+    function updateCategoryCounts(products) {
+      const categories = [
+        { key: 'all', selector: 'count-all' },
+        { key: 'breakfast', selector: 'count-breakfast' },
+        { key: 'lunch', selector: 'count-lunch' },
+        { key: 'snacks', selector: 'count-snacks' },
+        { key: 'desserts', selector: 'count-desserts' },
+        { key: 'beverages', selector: 'count-beverages' }
+      ];
+      document.getElementById('count-all').textContent = products.length;
+      document.getElementById('count-breakfast').textContent = products.filter(p => p.category === 'breakfast').length;
+      document.getElementById('count-lunch').textContent = products.filter(p => p.category === 'lunch').length;
+      document.getElementById('count-snacks').textContent = products.filter(p => p.category === 'snacks').length;
+      document.getElementById('count-desserts').textContent = products.filter(p => p.category === 'desserts').length;
+      document.getElementById('count-beverages').textContent = products.filter(p => p.category === 'beverages').length;
+    }
+
+    // Bengali name and description mapping for breakfast
+    function getBengaliName(name, category) {
+      switch(name) {
+        case 'Paratha & Fried Egg': return 'পরোটা ও ডিম ভাজি';
+        case 'Khichuri with Egg Fry': return 'খিচুড়ি ও ডিম ভাজি';
+        case 'Bread with Butter & Jam': return 'পাউরুটি, মাখন ও জ্যাম';
+        case 'Semai (Sweet Vermicelli)': return 'সেমাই (মিষ্টি)';
+        case 'Oatmeal with Fruits': return 'ওটমিল ও ফল';
+        case 'Flattened Rice with Yogurt & Sugar': return 'চিঁড়া, দই ও চিনি';
+        default: return name;
+      }
+    }
+    function getBengaliDescription(name, category) {
+      switch(name) {
+        case 'Paratha & Fried Egg': return 'দুইটি পরোটা ও একটি ডিম ভাজি';
+        case 'Khichuri with Egg Fry': return 'মশলাদার খিচুড়ি ও ডিম';
+        case 'Bread with Butter & Jam': return 'পাউরুটি, মাখন ও জ্যাম';
+        case 'Semai (Sweet Vermicelli)': return 'দুধ ও সেমাই দিয়ে তৈরি মিষ্টি';
+        case 'Oatmeal with Fruits': return 'ওটমিল ও মৌসুমি ফল';
+        case 'Flattened Rice with Yogurt & Sugar': return 'চিঁড়া, দই ও চিনি';
+        default: return '';
+      }
+    }
+  </script>
+
+  <footer class="bg-light text-dark pt-5 pb-3 mt-5 border-top shadow-sm">
+    <div class="container">
+      <div class="row align-items-center mb-4">
+        <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+          <a href="index.html" class="d-inline-flex align-items-center mb-2 text-decoration-none">
+            <img src="Image/logo.png" alt="BAIUST E-CAFE Logo" style="height: 44px; width: auto; margin-right: 10px;">
+            <span class="fs-5 fw-bold roboto-font">BAIUST E-CAFE</span>
+          </a>
+        </div>
+        <div class="col-md-4 text-center mb-3 mb-md-0">
+          <a href="#" class="text-dark me-3"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" class="text-dark me-3"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="text-dark me-3"><i class="bi bi-twitter fs-4"></i></a>
+          <a href="#" class="text-dark"><i class="bi bi-envelope fs-4"></i></a>
+        </div>
+        <div class="col-md-4 text-center text-md-end">
+          <a href="index.html" class="text-dark text-decoration-none me-3">Home</a>
+          <a href="shop.html" class="text-dark text-decoration-none me-3">Shop</a>
+          <a href="#" class="text-dark text-decoration-none me-3">Categories</a>
+          <a href="#" class="text-dark text-decoration-none">Contact</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 text-center">
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html> 

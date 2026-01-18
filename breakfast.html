@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>নাশতা | BAIUST E-CAFE</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <style>
+    body { font-family: 'SolaimanLipi', sans-serif; background-color: #f5f5f5; margin: 0; }
+    .header { background: #fff; padding: 30px 0 10px 0; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .header a { color: #198754; text-decoration: none; font-size: 1rem; }
+    .products { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin: 40px 0; }
+    .card { width: 280px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 10px; text-align: center; position: relative; }
+    .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; }
+    .card h3 { font-size: 18px; margin: 10px 0 5px; }
+    .card .price { font-weight: bold; color: #e67e22; margin-bottom: 6px; }
+    .card .old-price { text-decoration: line-through; color: #888; font-size: 15px; margin-left: 6px; }
+    .add-btn, .heart-btn { background: none; border: none; font-size: 22px; cursor: pointer; transition: color 0.2s; }
+    .add-btn { color: #198754; }
+    .add-btn:hover { color: #e67e22; }
+    .heart-btn { color: #d63384; }
+    .heart-btn.active { color: #e63946; }
+    .quantity { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 8px; }
+    .qty-btn { background-color: #ddd; border: none; padding: 5px 10px; font-size: 16px; border-radius: 4px; cursor: pointer; }
+    .discount-badge { position: absolute; top: 10px; left: 10px; background: #e63946; color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🥣 নাশতা</h1>
+    <a href="shop.html#breakfast">→ মেনুতে নাশতা দেখুন</a>
+  </div>
+  <div class="products" id="breakfastProducts"></div>
+  <script>
+    // Breakfast products (with sample discounts)
+    const breakfast = [
+      { name: 'Paratha & Fried Egg', price: 60, oldPrice: 70, image: 'Image/breakfast/breakfast1.jpg', bn: 'পরোটা ও ডিম ভাজি' },
+      { name: 'Khichuri with Egg Fry', price: 70, oldPrice: 80, image: 'Image/breakfast/breakfast2.jpg', bn: 'খিচুড়ি ও ডিম ভাজি' },
+      { name: 'Bread with Butter & Jam', price: 40, oldPrice: 0, image: 'Image/product/p02.png', bn: 'পাউরুটি, মাখন ও জ্যাম' },
+      { name: 'Semai (Sweet Vermicelli)', price: 50, oldPrice: 0, image: 'Image/product/p1.jpg', bn: 'সেমাই (মিষ্টি)' },
+      { name: 'Oatmeal with Fruits', price: 55, oldPrice: 60, image: 'Image/product/p2.jpg', bn: 'ওটমিল ও ফল' },
+      { name: 'Flattened Rice with Yogurt & Sugar', price: 45, oldPrice: 0, image: 'Image/product/p3.jpg', bn: 'চিঁড়া, দই ও চিনি' }
+    ];
+    const container = document.getElementById('breakfastProducts');
+    container.innerHTML = breakfast.map(product => {
+      const hasDiscount = product.oldPrice && product.oldPrice > product.price;
+      return `
+        <div class="card">
+          ${hasDiscount ? `<div class='discount-badge'>-${Math.round(100 - (product.price / product.oldPrice) * 100)}%</div>` : ''}
+          <img src="${product.image}" alt="${product.bn}">
+          <h3>${product.bn}</h3>
+          <div class="price">৳${product.price}${hasDiscount ? `<span class='old-price'>৳${product.oldPrice}</span>` : ''}</div>
+          <div class="quantity">
+            <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+            <span>1</span>
+            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="heart-btn" title="Wishlist" onclick='toggleWishlist(this, ${JSON.stringify(product)})'>❤️</button>
+          <button class="add-btn" title="Add to Cart" onclick='addToCart(${JSON.stringify(product)}, this)'>🛒</button>
+        </div>
+      `;
+    }).join('');
+
+    // Quantity change
+    function changeQty(btn, delta) {
+      const span = btn.parentElement.querySelector('span');
+      let qty = parseInt(span.textContent);
+      qty = Math.max(1, qty + delta);
+      span.textContent = qty;
+    }
+    // Add to cart logic
+    function addToCart(product, btn) {
+      const qty = parseInt(btn.parentElement.querySelector('.quantity span').textContent);
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const existingItem = cart.find(item => item.name === product.name);
+      if (existingItem) {
+        existingItem.quantity += qty;
+      } else {
+        cart.push({
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          quantity: qty
+        });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${product.bn} (${qty}) কার্টে যোগ হয়েছে!`);
+      window.location.href = 'checkout.html';
+    }
+    // Wishlist logic
+    function toggleWishlist(btn, product) {
+      let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+      const isInWishlist = wishlist.some(item => item.name === product.name);
+      if (isInWishlist) {
+        wishlist = wishlist.filter(item => item.name !== product.name);
+        btn.classList.remove('active');
+      } else {
+        wishlist.push(product);
+        btn.classList.add('active');
+        alert('Added to My Wishlist. Save your favorite items for later.');
+      }
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      window.location.href = 'wishlist.html';
+    }
+  </script>
+</body>
+</html> 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - BAIUST E-CAFE</title>
+  <link rel="icon" href="Image/favicon.png" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="sass/main.css" />
+  <link rel="stylesheet" href="scss/style.css" />
+</head>
+<body>
+  <!-- Centered Logo and Title -->
+  <div class="login-logo-title" style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 3rem; margin-bottom: 1.5rem;">
+    <img src="Image/logo.png" alt="BAIUST E-CAFE" style="max-width: 120px; filter: drop-shadow(0 2px 8px rgba(79,140,255,0.10));">
+    <h1 style="margin-top: 1rem; font-weight: 700; font-size: 2rem; letter-spacing: 1px; background: linear-gradient(90deg, #4f8cff 0%, #3edb8f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent;">BAIUST E-CAFE</h1>
+  </div>
+
+  <!-- Login Section -->
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h4>Welcome Back!</h4>
+        <p class="text-muted">Please login to your account</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div>
+          <label for="email">Email address</label>
+          <input type="email" id="email" required>
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input type="password" id="password" required>
+        </div>
+        <div class="login-options">
+          <input type="checkbox" id="rememberMe">
+          <label for="rememberMe">Remember me</label>
+          <a href="#">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+
+      <div class="divider">
+        <span class="bg-white px-2">or</span>
+      </div>
+
+      <div class="social-login">
+        <a href="#" class="social-btn">
+          <i class="bi bi-google"></i>
+        </a>
+        <a href="#" class="social-btn">
+          <i class="bi bi-facebook"></i>
+        </a>
+        <a href="#" class="social-btn">
+          <i class="bi bi-twitter"></i>
+        </a>
+      </div>
+
+      <p class="text-center mt-4">
+        Don't have an account? 
+        <a href="register.html" class="text-decoration-none">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/bootstrap.bundle.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        await window.BAIUST_CAFE.login(email, password);
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirect = urlParams.get('redirect') || 'index.html';
+        window.location.href = redirect;
+      } catch (error) {
+        window.BAIUST_CAFE.showMessage(error.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html> 

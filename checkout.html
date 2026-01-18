@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - BAIUST E-CAFE</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body class="bg-light p-4">
+  <div class="container">
+    <h2 class="mb-4">Checkout</h2>
+    <form id="checkoutForm">
+      <div class="form-group mb-2">
+        <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+      </div>
+      <div class="form-group mb-2">
+        <input type="text" class="form-control" name="student_id" placeholder="Student ID" required>
+      </div>
+      <div class="form-group mb-2">
+        <input type="email" class="form-control" name="email" placeholder="Email" required>
+      </div>
+      <div class="form-group mb-2">
+        <input type="text" class="form-control" name="phone" placeholder="Phone" required>
+      </div>
+      <div class="form-group mb-2">
+        <input type="text" class="form-control" name="location" placeholder="Delivery Location" required>
+      </div>
+      <div class="form-group mb-2">
+        <textarea class="form-control" name="notes" placeholder="Notes (optional)"></textarea>
+      </div>
+      <div class="form-group mb-2">
+        <select class="form-control" name="payment_method" required>
+          <option value="">Select Payment</option>
+          <option value="Cash">Cash</option>
+          <option value="Bkash">Bkash</option>
+          <option value="Nagad">Nagad</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-success">Place Order</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+
+      // Cart from localStorage
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      formData.append('cart', JSON.stringify(cart));
+
+      fetch('checkout_process.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          localStorage.removeItem('cart');
+          window.location.href = 'order-confirmation.html';
+        } else {
+          alert('Order failed');
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

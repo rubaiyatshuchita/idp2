@@ -1,0 +1,1 @@
+.bi-cart4,.bi-heart{font-size:1.5rem;transition:all .3s ease}.bi-cart4:hover,.bi-heart:hover{transform:scale(1.1)}.bi-cart4{color:#2c3e50}.bi-heart{color:#e74c3c}.bi-heart.text-danger{animation:heartBeat .3s ease-in-out}@keyframes heartBeat{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}.badge{font-size:.7rem;padding:.25em .6em;border:2px solid #fff}
